@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const catalog = window.KITE_CATALOG;
+  const catalog = window.KiteRepository.getCatalog();
   const money = n => new Intl.NumberFormat('vi-VN', {style:'currency',currency:'VND'}).format(n);
   const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const logo = '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M21 2 36 15 19 29 4 15 21 2Z" fill="#126879"/><path d="m21 2-2 27M4 15h32" stroke="#d9f2f3" stroke-width="1.7"/><path d="M19 29c-2 5 8 4 6 9" stroke="#126879" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -34,37 +34,42 @@
   if(home) {
     const heroImage = document.querySelector('#hero-image');
     const heroVisual = heroImage.parentElement;
-    const firstProduct = catalog.products[0];
-    const modelImages = [...new Map(firstProduct.skus.filter(s=>s.accessory==='Diều riêng').map(s=>[s.model,s])).values()];
-    const slides = [{src:'assets/images/detail-03.jpg',alt:'Diều đại bàng nhiều màu ngoài trời'},
-      ...modelImages.map(s=>({src:s.image,alt:s.model}))];
-    let slideIndex = 0;
-    const dots = document.querySelector('#slide-dots');
-    slides.forEach((slide,i)=>{
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.setAttribute('aria-label','Xem ảnh ' + (i+1));
-      dot.onclick = () => showSlide(i);
-      dots.append(dot);
-    });
-    function showSlide(index) {
-      slideIndex = (index + slides.length) % slides.length;
-      heroImage.src = slides[slideIndex].src;
-      heroImage.alt = slides[slideIndex].alt;
-      document.querySelector('#slide-count').textContent = 'Ảnh ' + (slideIndex+1) + ' / ' + slides.length;
-      [...dots.children].forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===slideIndex)));
+    const slides = catalog.products[0]?.heroImages || [];
+    if (slides.length) heroImage.src = slides[0];
+    if (slides.length > 1) {
+      let current = 0;
+      const arrow = (direction, label, path) => `<button type="button" class="slide-arrow slide-${direction}" aria-label="${label}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="${path}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+      heroVisual.insertAdjacentHTML('beforeend',
+        arrow('prev','Ảnh trước','m15 6-6 6 6 6') +
+        arrow('next','Ảnh tiếp theo','m9 6 6 6-6 6') +
+        '<div class="slide-dots" aria-label="Chọn ảnh banner"></div><span class="sr-only" aria-live="polite"></span>');
+      const dots = heroVisual.querySelector('.slide-dots');
+      const status = heroVisual.querySelector('[aria-live]');
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        heroImage.src = slides[current];
+        [...dots.children].forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
+        status.textContent = `Ảnh ${current + 1} / ${slides.length}`;
+      }
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', 'Xem ảnh ' + (i + 1));
+        dot.onclick = () => showSlide(i);
+        dots.append(dot);
+      });
+      heroVisual.querySelector('.slide-prev').onclick = () => showSlide(current - 1);
+      heroVisual.querySelector('.slide-next').onclick = () => showSlide(current + 1);
+      let touchX = null;
+      heroVisual.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, {passive:true});
+      heroVisual.addEventListener('touchend', e => {
+        if (touchX === null) return;
+        const distance = e.changedTouches[0].screenX - touchX;
+        if (Math.abs(distance) > 40) showSlide(current + (distance < 0 ? 1 : -1));
+        touchX = null;
+      }, {passive:true});
+      showSlide(0);
     }
-    document.querySelector('#slide-prev').onclick = () => showSlide(slideIndex-1);
-    document.querySelector('#slide-next').onclick = () => showSlide(slideIndex+1);
-    let touchStartX = null;
-    heroVisual.addEventListener('touchstart', e=>{touchStartX=e.changedTouches[0].screenX;}, {passive:true});
-    heroVisual.addEventListener('touchend', e=>{
-      if(touchStartX===null) return;
-      const distance = e.changedTouches[0].screenX-touchStartX;
-      if(Math.abs(distance)>40) showSlide(slideIndex+(distance<0?1:-1));
-      touchStartX=null;
-    }, {passive:true});
-    showSlide(0);
     const cards = [];
     catalog.products.forEach(p => {
       const seen = new Set();
@@ -90,7 +95,9 @@
   view.innerHTML = `<div class="product-grid"><section aria-label="Album sản phẩm"><div class="stage" id="stage"></div><div class="thumbs" id="thumbs" aria-label="Chọn ảnh hoặc video"></div></section><section class="product-info"><h1>${escape(product.name)}</h1><p class="muted-note">Diều đại bàng với vải polyester ô vuông và khung sợi resin.</p><div class="price" id="price" aria-live="polite"></div><div class="muted-note">Giá tham khảo tại Việt Nam</div><hr class="divider"><div id="options"></div><p class="sku-line" id="sku-line"></p><button class="button primary order" id="order">Liên hệ đặt hàng ↗</button></section></div><section class="detail-section"><h2>Thông số kỹ thuật</h2><div class="spec-box"><dl class="spec-grid" id="specs"></dl></div></section><section class="detail-section"><h2>Mô tả chi tiết</h2><div class="description"><p>Diều hình đại bàng có hai cỡ sải cánh 2,1 m và 3 m. Vải ô vuông dày được in chuyển nhiệt. Diều được bán riêng, chưa bao gồm dây và cuộn.</p>${product.description.map((src,i)=>`<img loading="lazy" src="${escape(src)}" alt="Ảnh mô tả sản phẩm gốc ${i+1}">`).join('')}</div></section>`;
   const stage = view.querySelector('#stage'), thumbs = view.querySelector('#thumbs');
   function mediaList() {
-    return [{key:'sku',src:selected.image}, ...product.gallery.filter(src=>src!==selected.image).map((src,i)=>({key:'image'+i,src})), ...product.videos.map((v,i)=>({key:'video'+i,src:v.src,poster:v.poster,video:true}))];
+    const images = [...new Set([...selected.images, ...product.gallery].filter(Boolean))];
+    return [...images.map((src,i)=>({key:i===0?'sku':'image'+i,src})),
+      ...product.videos.map((v,i)=>({key:'video'+i,src:v.src,poster:v.poster,video:true}))];
   }
   function showMedia() {
     const list = mediaList();
