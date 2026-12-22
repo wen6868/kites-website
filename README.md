@@ -1,6 +1,6 @@
 # Diều Độc Lạ
 
-Mở index.html trực tiếp hoặc chạy `python3 -m http.server 8000` rồi truy cập http://localhost:8000.
+Chạy `node dev-server.js` rồi truy cập http://127.0.0.1:8000. Server tĩnh hỗ trợ URL `/` và `/product?id=...` như trên Vercel.
 
 ## Chỉnh ảnh và sản phẩm
 

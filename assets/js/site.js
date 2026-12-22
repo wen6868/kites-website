@@ -5,7 +5,7 @@
   const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const logo = '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M21 2 36 15 19 29 4 15 21 2Z" fill="#126879"/><path d="m21 2-2 27M4 15h32" stroke="#d9f2f3" stroke-width="1.7"/><path d="M19 29c-2 5 8 4 6 9" stroke="#126879" stroke-width="2" stroke-linecap="round"/></svg>';
   const home = document.body.dataset.page === 'home';
-  document.querySelector('#site-header').innerHTML = `<div class="site-head"><div class="container head-inner"><a class="brand" href="index.html">${logo}Diều Độc Lạ</a><nav class="nav-links" aria-label="Điều hướng chính"><a ${home?'class="active"':''} href="index.html">Trang chủ</a><a href="index.html#bo-suu-tap">Bộ sưu tập</a></nav><button class="button outline head-contact" data-contact>Liên hệ Zalo ↗</button></div></div>`;
+  document.querySelector('#site-header').innerHTML = `<div class="site-head"><div class="container head-inner"><a class="brand" href="/">${logo}Diều Độc Lạ</a><nav class="nav-links" aria-label="Điều hướng chính"><a ${home?'class="active"':''} href="/">Trang chủ</a><a href="/#bo-suu-tap">Bộ sưu tập</a></nav><button class="button outline head-contact" data-contact>Liên hệ Zalo ↗</button></div></div>`;
   document.querySelector('#site-footer').innerHTML = '<div class="container foot-inner"><div class="foot-brand"><strong>Diều Độc Lạ</strong><span>Cùng bạn thả diều, đón gió.</span></div><button class="button primary footer-contact" data-footer-contact>Liên hệ đặt hàng ↗</button></div>';
   function contact() {
     const phone = catalog.config.zaloPhone.replace(/\D/g,'');
@@ -30,7 +30,7 @@
     behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
   });
   updateBackTop();
-  function productLink(p,s) { return 'product.html?' + new URLSearchParams({id:p.id,sku:s.id}); }
+  function productLink(p,s) { return '/product?' + new URLSearchParams({id:p.id,sku:s.id}); }
   if(home) {
     const heroImage = document.querySelector('#hero-image');
     const heroVisual = heroImage.parentElement;
@@ -87,7 +87,7 @@
   const sourceProduct = catalog.products.find(p=>p.id===params.get('id')) || (!params.has('id') ? catalog.products[0] : null);
   const product = sourceProduct && {...sourceProduct, skus:sourceProduct.skus.filter(s=>catalog.config.showAccessories || s.accessory==='Diều riêng')};
   const view = document.querySelector('#product-view');
-  if(!product) { view.innerHTML = '<div class="empty"><h2>Không tìm thấy sản phẩm</h2><p><a class="button primary" href="index.html">Về trang chủ</a></p></div>'; return; }
+  if(!product) { view.innerHTML = '<div class="empty"><h2>Không tìm thấy sản phẩm</h2><p><a class="button primary" href="/">Về trang chủ</a></p></div>'; return; }
   let selected = product.skus.find(s=>s.id===params.get('sku')) || product.skus.find(s=>s.id===product.defaultSku) || product.skus[0];
   let activeMedia = 'sku';
   document.title = product.name + ' — Diều Độc Lạ';
