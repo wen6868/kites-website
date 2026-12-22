@@ -45,8 +45,8 @@ window.KITE_CATALOG_DATA = {
         "detail-04",
         "gallery-02",
         "gallery-03",
-        "gallery-05",
-        "gallery-01"
+        "detail-06",
+        "gallery-05"
       ],
       "heroImageIds": [
         "detail-03"
@@ -246,7 +246,7 @@ window.KITE_CATALOG_DATA = {
       "productId": "eagle-kite",
       "type": "description",
       "position": 0,
-      "imageId": "detail-00"
+      "imageId": "detail-02"
     },
     "eagle-kite-description-2": {
       "productId": "eagle-kite",
@@ -254,70 +254,64 @@ window.KITE_CATALOG_DATA = {
       "position": 1,
       "imageId": "detail-01"
     },
-    "eagle-kite-description-3": {
-      "productId": "eagle-kite",
-      "type": "description",
-      "position": 2,
-      "imageId": "detail-02"
-    },
     "eagle-kite-description-4": {
       "productId": "eagle-kite",
       "type": "description",
-      "position": 3,
+      "position": 2,
       "imageId": "detail-03"
     },
     "eagle-kite-description-5": {
       "productId": "eagle-kite",
       "type": "description",
-      "position": 4,
+      "position": 3,
       "imageId": "detail-04"
     },
     "eagle-kite-description-6": {
       "productId": "eagle-kite",
       "type": "description",
-      "position": 5,
+      "position": 4,
       "imageId": "detail-05"
     },
     "eagle-kite-description-7": {
       "productId": "eagle-kite",
       "type": "description",
-      "position": 6,
+      "position": 5,
       "imageId": "detail-06"
     },
     "eagle-kite-description-8": {
       "productId": "eagle-kite",
       "type": "description",
-      "position": 7,
+      "position": 6,
       "imageId": "detail-07"
     },
     "eagle-kite-description-9": {
       "productId": "eagle-kite",
       "type": "description",
-      "position": 8,
+      "position": 7,
       "imageId": "detail-08"
     },
     "eagle-kite-description-10": {
       "productId": "eagle-kite",
       "type": "description",
-      "position": 9,
+      "position": 8,
       "imageId": "detail-09"
     },
     "eagle-kite-description-11": {
       "productId": "eagle-kite",
       "type": "description",
-      "position": 10,
+      "position": 9,
       "imageId": "detail-10"
     },
     "eagle-kite-description-12": {
       "productId": "eagle-kite",
       "type": "description",
-      "position": 11,
+      "position": 10,
       "imageId": "detail-11"
     },
     "eagle-kite-description-13": {
       "productId": "eagle-kite",
       "type": "description",
-      "position": 12,
+      "position": 11,
       "imageId": "detail-12"
     }
   },

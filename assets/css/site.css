@@ -55,8 +55,9 @@ footer{background:#fff}
 .card-img img{transition:transform .4s ease}
 .card:hover .card-img img{transform:scale(1.035)}
 .button,.option,.thumb{transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
-.button:active,.option:active,.thumb:active{transform:scale(.97)}
-.stage>img,.stage>video{animation:media-in .28s ease-out}
+.button:active,.option:active{transform:scale(.97)}
+@keyframes stage-fade{from{opacity:.65}to{opacity:1}}
+.stage>img,.stage>video{animation:stage-fade .2s ease-out}
 .modal[open]{animation:rise-in .2s ease-out}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .hero .primary,.hero .primary:hover{color:#fff}
@@ -133,4 +134,19 @@ footer{padding:22px 0}
   .hero-visual .slide-arrow,.stage .slide-arrow{opacity:0;pointer-events:none}
   .hero-visual:hover .slide-arrow,.hero-visual:focus-within .slide-arrow,
   .stage:hover .slide-arrow,.stage:focus-within .slide-arrow{opacity:1;pointer-events:auto}
+}
+
+/* Giữ trọn khung hình trong album và khi phát video. */
+.stage{position:relative;min-width:0;min-height:0}
+.stage>img,.stage>video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;object-position:center
+}
+.stage:has(>video){background:#101820}
+
+.stage{
+  --stage-max-height:min(560px, 70vh);
+  width:min(100%, calc(var(--stage-max-height) * var(--media-ratio, 1)));
+  max-height:var(--stage-max-height);
+  margin-inline:auto
 }

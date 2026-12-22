@@ -92,17 +92,36 @@
   let activeMedia = 'sku';
   document.title = product.name + ' — Diều Độc Lạ';
   document.querySelector('#crumb-name').textContent = product.name;
-  view.innerHTML = `<div class="product-grid"><section aria-label="Album sản phẩm"><div class="stage" id="stage"></div><div class="thumbs" id="thumbs" aria-label="Chọn ảnh hoặc video"></div></section><section class="product-info"><h1>${escape(product.name)}</h1><p class="muted-note">Diều đại bàng với vải polyester ô vuông và khung sợi resin.</p><div class="price" id="price" aria-live="polite"></div><div class="muted-note">Giá tham khảo tại Việt Nam</div><hr class="divider"><div id="options"></div><p class="sku-line" id="sku-line"></p><button class="button primary order" id="order">Liên hệ đặt hàng ↗</button></section></div><section class="detail-section"><h2>Thông số kỹ thuật</h2><div class="spec-box"><dl class="spec-grid" id="specs"></dl></div></section><section class="detail-section"><h2>Mô tả chi tiết</h2><div class="description"><p>Diều hình đại bàng có hai cỡ sải cánh 2,1 m và 3 m. Vải ô vuông dày được in chuyển nhiệt. Diều được bán riêng, chưa bao gồm dây và cuộn.</p>${product.description.map((src,i)=>`<img loading="lazy" src="${escape(src)}" alt="Ảnh mô tả sản phẩm gốc ${i+1}">`).join('')}</div></section>`;
+  view.innerHTML = `<div class="product-grid"><section aria-label="Album sản phẩm"><div class="stage" id="stage"></div><div class="thumbs" id="thumbs" aria-label="Chọn ảnh hoặc video"></div></section><section class="product-info"><h1>${escape(product.name)}</h1><p class="muted-note">Diều đại bàng với vải polyester ô vuông và khung sợi resin.</p><div class="price" id="price" aria-live="polite"></div><div class="muted-note">Giá tham khảo tại Việt Nam</div><hr class="divider"><div id="options"></div><button class="button primary order" id="order">Liên hệ đặt hàng ↗</button></section></div><section class="detail-section"><h2>Thông số kỹ thuật</h2><div class="spec-box"><dl class="spec-grid" id="specs"></dl></div></section><section class="detail-section"><h2>Mô tả chi tiết</h2><div class="description"><p>Diều hình đại bàng có hai cỡ sải cánh 2,1 m và 3 m. Vải ô vuông dày được in chuyển nhiệt. Diều được bán riêng, chưa bao gồm dây và cuộn.</p>${product.description.map((src,i)=>`<img loading="lazy" src="${escape(src)}" alt="Ảnh mô tả sản phẩm gốc ${i+1}">`).join('')}</div></section>`;
   const stage = view.querySelector('#stage'), thumbs = view.querySelector('#thumbs');
   function mediaList() {
     const images = [...new Set([...selected.images, ...product.gallery].filter(Boolean))];
-    return [...images.map((src,i)=>({key:i===0?'sku':'image'+i,src})),
-      ...product.videos.map((v,i)=>({key:'video'+i,src:v.src,poster:v.poster,video:true}))];
+    const imageItems = images.map((src,i)=>({key:i===0?'sku':'image'+i,src}));
+    const videoItems = product.videos.map((v,i)=>({key:'video'+i,src:v.src,poster:v.poster,video:true,number:i+1}));
+    return [...imageItems.slice(0,1), ...videoItems, ...imageItems.slice(1)];
   }
   function showMedia() {
     const list = mediaList();
     const item = list.find(m=>m.key===activeMedia) || list[0];
-    stage.innerHTML = item.video ? `<video controls playsinline preload="metadata" poster="${escape(item.poster)}" src="${escape(item.src)}"></video>` : `<img src="${escape(item.src)}" alt="${escape(selected.model)}">`;
+    stage.innerHTML = item.video ? `<video controls controlslist="nodownload" autoplay muted playsinline preload="metadata" poster="${escape(item.poster)}" src="${escape(item.src)}"></video>` : `<img src="${escape(item.src)}" alt="${escape(selected.model)}">`;
+    const media = stage.querySelector(item.video ? 'video' : 'img');
+    const fitStage = () => {
+      if (!stage.contains(media)) return;
+      const width = item.video ? media.videoWidth : media.naturalWidth;
+      const height = item.video ? media.videoHeight : media.naturalHeight;
+      if (width && height) {
+        stage.style.aspectRatio = `${width} / ${height}`;
+        stage.style.setProperty('--media-ratio', String(width / height));
+      }
+    };
+    media.addEventListener(item.video ? 'loadedmetadata' : 'load', fitStage, {once:true});
+    fitStage();
+
+    if (item.video) {
+      media.addEventListener('contextmenu', event => event.preventDefault());
+      media.muted = true;
+      media.play().catch(() => {});
+    }
     const index = list.findIndex(m=>m.key===item.key);
     stage.insertAdjacentHTML('beforeend', `<button type="button" class="slide-arrow slide-prev" aria-label="Ảnh hoặc video trước"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="slide-arrow slide-next" aria-label="Ảnh hoặc video tiếp theo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`);
     const selectMedia = i => {
@@ -111,8 +130,15 @@
     };
     stage.querySelector('.slide-prev').onclick = ()=>selectMedia(index-1);
     stage.querySelector('.slide-next').onclick = ()=>selectMedia(index+1);
-    thumbs.innerHTML = list.map((m,i)=>`<button class="thumb" data-media="${m.key}" aria-label="${m.video?'Video '+(i-list.length+product.videos.length+1):'Ảnh '+(i+1)}" aria-pressed="${m.key===item.key}"><img src="${escape(m.video?m.poster:m.src)}" alt="">${m.video?'<span class="play-mark">▶</span>':''}</button>`).join('');
-    thumbs.querySelectorAll('button').forEach(b=>b.onclick=()=>{activeMedia=b.dataset.media;showMedia();});
+    const thumbSignature = JSON.stringify(list.map(m => [m.key, m.src, m.poster]));
+    if (thumbs.dataset.signature !== thumbSignature) {
+      thumbs.dataset.signature = thumbSignature;
+      thumbs.innerHTML = list.map((m,i)=>`<button class="thumb" data-media="${m.key}" aria-label="${m.video?'Video '+m.number:'Ảnh '+(i+1)}" aria-pressed="${m.key===item.key}"><img src="${escape(m.video?m.poster:m.src)}" alt="">${m.video?'<span class="play-mark">▶</span>':''}</button>`).join('');
+      thumbs.querySelectorAll('button').forEach(b=>b.onclick=()=>{activeMedia=b.dataset.media;showMedia();});
+    }
+    thumbs.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.media === item.key));
+    });
   }
   let stageTouchX = null;
   stage.addEventListener('touchstart', e=>{
@@ -132,7 +158,6 @@
   const fields = [['model','Mẫu diều'],['size','Kích thước'], ...(catalog.config.showAccessories ? [['accessory','Phụ kiện']] : [])];
   function renderOptions() {
     view.querySelector('#price').textContent = money(selected.price);
-    view.querySelector('#sku-line').textContent = 'Mã SKU ' + selected.id;
     const options = view.querySelector('#options');
     options.innerHTML = fields.map(([field,label])=>{
       const values = [...new Set(product.skus.map(s=>s[field]))];
