@@ -40,7 +40,7 @@ window.KITE_CATALOG_DATA = {
     "eagle-kite": {
       "name": "Diều Đại Bàng 4 Dây",
       "sourceVideo": "https://cloud.video.taobao.com/play/u/2182161159/p/2/e/6/t/1/554106821162.mp4?appKey=38829",
-      "defaultSkuId": "6033477508039",
+      "defaultSkuId": "6033477508035",
       "galleryImageIds": [
         "detail-04",
         "gallery-02",
