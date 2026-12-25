@@ -150,3 +150,11 @@ footer{padding:22px 0}
   max-height:var(--stage-max-height);
   margin-inline:auto
 }
+/* Social links stay hidden until their profile URLs are configured in catalog-data.js. */
+.header-actions,.footer-actions{display:flex;align-items:center;gap:12px}.social-links{display:flex;align-items:center;gap:8px}.social-link{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;padding:0;background:#fff;color:var(--accent);cursor:pointer;transition:color .18s,border-color .18s,transform .18s}.social-link:hover{color:var(--accent-dark);border-color:var(--accent);transform:translateY(-2px)}.social-link:disabled{opacity:.9;cursor:pointer}.social-link svg{width:19px;height:19px;fill:currentColor}.footer-actions{flex-direction:row;align-items:center;gap:12px}
+@media(max-width:720px){.header-actions{gap:7px}.header-actions .social-link{width:34px;height:34px}.foot-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}.footer-actions{width:auto;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:nowrap}.footer-contact{order:2;flex:initial;white-space:nowrap;padding:10px 12px;font-size:12px}.footer-actions .social-links{order:1}.footer-actions .social-link{width:34px;height:34px}}
+.social-link--facebook{color:#1877f2}
+.social-link--tiktok{color:#111}
+.social-link--tiktok .tiktok-cyan{fill:#25f4ee;transform:translate(-1.1px,0)}
+.social-link--tiktok .tiktok-pink{fill:#fe2c55;transform:translate(1px,0)}
+.social-link--tiktok .tiktok-main{fill:#111}

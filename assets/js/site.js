@@ -4,9 +4,21 @@
   const money = n => new Intl.NumberFormat('vi-VN', {style:'currency',currency:'VND'}).format(n);
   const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const logo = '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M21 2 36 15 19 29 4 15 21 2Z" fill="#126879"/><path d="m21 2-2 27M4 15h32" stroke="#d9f2f3" stroke-width="1.7"/><path d="M19 29c-2 5 8 4 6 9" stroke="#126879" stroke-width="2" stroke-linecap="round"/></svg>';
+  const socialLinks = () => {
+    const links = [
+      ['facebook', 'Facebook', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.3H7.2v3.2H10V21h3.4Z"/></svg>'],
+      ['tiktok', 'TikTok', '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tiktok-shadow tiktok-cyan" d="M19.6 8.2a7.5 7.5 0 0 1-4.4-1.4v7.1a6 6 0 1 1-5.2-5.9v3.6a2.5 2.5 0 1 0 1.7 2.4V2h3.5a4.4 4.4 0 0 0 4.4 4.4v1.8Z"/><path class="tiktok-shadow tiktok-pink" d="M19.6 8.2a7.5 7.5 0 0 1-4.4-1.4v7.1a6 6 0 1 1-5.2-5.9v3.6a2.5 2.5 0 1 0 1.7 2.4V2h3.5a4.4 4.4 0 0 0 4.4 4.4v1.8Z"/><path class="tiktok-main" d="M19.6 8.2a7.5 7.5 0 0 1-4.4-1.4v7.1a6 6 0 1 1-5.2-5.9v3.6a2.5 2.5 0 1 0 1.7 2.4V2h3.5a4.4 4.4 0 0 0 4.4 4.4v1.8Z"/></svg>']
+    ];
+    return links.map(([key,label,icon]) => {
+      const href = catalog.config.socialLinks?.[key];
+      return href
+        ? `<a class="social-link social-link--${key}" href="${escape(href)}" target="_blank" rel="noopener noreferrer" aria-label="Diều Độc Lạ trên ${label}" title="${label}">${icon}</a>`
+        : `<button class="social-link social-link--${key}" type="button" disabled aria-label="${label}, chưa cài liên kết" title="Chưa cài liên kết ${label}">${icon}</button>`;
+    }).join('');
+  };
   const home = document.body.dataset.page === 'home';
-  document.querySelector('#site-header').innerHTML = `<div class="site-head"><div class="container head-inner"><a class="brand" href="/">${logo}Diều Độc Lạ</a><nav class="nav-links" aria-label="Điều hướng chính"><a ${home?'class="active"':''} href="/">Trang chủ</a><a href="/#bo-suu-tap">Bộ sưu tập</a></nav><button class="button outline head-contact" data-contact>Liên hệ Zalo ↗</button></div></div>`;
-  document.querySelector('#site-footer').innerHTML = '<div class="container foot-inner"><div class="foot-brand"><strong>Diều Độc Lạ</strong><span>Cùng bạn thả diều, đón gió.</span></div><button class="button primary footer-contact" data-footer-contact>Liên hệ đặt hàng ↗</button></div>';
+  document.querySelector('#site-header').innerHTML = `<div class="site-head"><div class="container head-inner"><a class="brand" href="/">${logo}Diều Độc Lạ</a><nav class="nav-links" aria-label="Điều hướng chính"><a ${home?'class="active"':''} href="/">Trang chủ</a><a href="/#bo-suu-tap">Bộ sưu tập</a></nav><div class="header-actions"><div class="social-links" aria-label="Mạng xã hội">${socialLinks()}</div><button class="button outline head-contact" data-contact>Liên hệ Zalo ↗</button></div></div></div>`;
+  document.querySelector('#site-footer').innerHTML = `<div class="container foot-inner"><div class="foot-brand"><strong>Diều Độc Lạ</strong><span>Cùng bạn thả diều, đón gió.</span></div><div class="footer-actions"><div class="social-links" aria-label="Mạng xã hội">${socialLinks()}</div><button class="button primary footer-contact" data-footer-contact>Liên hệ đặt hàng ↗</button></div></div>`;
   function contact() {
     const phone = catalog.config.zaloPhone.replace(/\D/g,'');
     if(phone) window.open('https://zalo.me/' + phone, '_blank', 'noopener,noreferrer');
@@ -20,17 +32,25 @@
   backTop.title = 'Lên đầu trang';
   backTop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   backTop.hidden = true;
+  let footerVisible = false;
   document.body.append(backTop);
   function updateBackTop() {
-    backTop.hidden = window.scrollY < 360;
+    backTop.hidden = window.scrollY < 360 || footerVisible;
   }
   window.addEventListener('scroll', updateBackTop, {passive:true});
+  const footerObserver = new IntersectionObserver(([entry]) => {
+    footerVisible = entry.isIntersecting;
+    updateBackTop();
+  });
+  footerObserver.observe(document.querySelector('#site-footer'));
   backTop.onclick = () => window.scrollTo({
     top:0,
     behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
   });
   updateBackTop();
-  function productLink(p,s) { return '/product?' + new URLSearchParams({id:p.id,sku:s.id}); }
+  const slugPart = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const variantKey = sku => `${slugPart(sku.model)}-${sku.size.toLowerCase().replace(',','-').replace(/\s+/g,'')}`;
+  function productLink(p,s) { return `/san-pham/${encodeURIComponent(p.slug)}#${variantKey(s)}`; }
   if(home) {
     const heroImage = document.querySelector('#hero-image');
     const heroVisual = heroImage.parentElement;
@@ -76,23 +96,23 @@
       p.skus.forEach(s => {
         if(seen.has(s.model)) return;
         seen.add(s.model);
-        cards.push(`<a class="card" href="${productLink(p,s)}"><div class="card-img"><img loading="lazy" src="${escape(s.image)}" alt="${escape(s.model)}"></div><div class="card-body"><div class="card-meta">Diều đại bàng 4 dây · ${escape(s.size)}</div><h3>${escape(s.model)}</h3><div class="card-bottom"><span>${money(s.price)}</span><span class="arrow" aria-hidden="true">↗</span></div></div></a>`);
+        cards.push(`<a class="card" href="${productLink(p,s)}"><div class="card-img"><img loading="lazy" src="${escape(s.image)}" alt="${escape(s.model)}"></div><div class="card-body"><div class="card-meta">${escape(p.name)} · ${escape(s.size)}</div><h3>${escape(s.model)}</h3><div class="card-bottom"><span>${money(s.price)}</span><span class="arrow" aria-hidden="true">↗</span></div></div></a>`);
       });
     });
     document.querySelector('#cards').innerHTML = cards.join('');
     
     return;
   }
-  const params = new URLSearchParams(location.search);
-  const sourceProduct = catalog.products.find(p=>p.id===params.get('id')) || (!params.has('id') ? catalog.products[0] : null);
+  const slug = location.pathname.match(/^\/san-pham\/([^/]+)\/?$/)?.[1];
+  const sourceProduct = catalog.products.find(p=>p.slug===slug) || null;
   const product = sourceProduct && {...sourceProduct, skus:sourceProduct.skus.filter(s=>catalog.config.showAccessories || s.accessory==='Diều riêng')};
   const view = document.querySelector('#product-view');
   if(!product) { view.innerHTML = '<div class="empty"><h2>Không tìm thấy sản phẩm</h2><p><a class="button primary" href="/">Về trang chủ</a></p></div>'; return; }
-  let selected = product.skus.find(s=>s.id===params.get('sku')) || product.skus.find(s=>s.id===product.defaultSku) || product.skus[0];
+  let selected = product.skus.find(s=>variantKey(s)===decodeURIComponent(location.hash.slice(1))) || product.skus.find(s=>s.id===product.defaultSku) || product.skus[0];
   let activeMedia = 'sku';
   document.title = product.name + ' — Diều Độc Lạ';
   document.querySelector('#crumb-name').textContent = product.name;
-  view.innerHTML = `<div class="product-grid"><section aria-label="Album sản phẩm"><div class="stage" id="stage"></div><div class="thumbs" id="thumbs" aria-label="Chọn ảnh hoặc video"></div></section><section class="product-info"><h1>${escape(product.name)}</h1><p class="muted-note">Diều đại bàng với vải polyester ô vuông và khung sợi resin.</p><div class="price" id="price" aria-live="polite"></div><div class="muted-note">Giá tham khảo tại Việt Nam</div><hr class="divider"><div id="options"></div><button class="button primary order" id="order">Liên hệ đặt hàng ↗</button></section></div><section class="detail-section"><h2>Thông số kỹ thuật</h2><div class="spec-box"><dl class="spec-grid" id="specs"></dl></div></section><section class="detail-section"><h2>Mô tả chi tiết</h2><div class="description"><p>Diều hình đại bàng có hai cỡ sải cánh 2,1 m và 3 m. Vải ô vuông dày được in chuyển nhiệt. Diều được bán riêng, chưa bao gồm dây và cuộn.</p>${product.description.map((src,i)=>`<img loading="lazy" src="${escape(src)}" alt="Ảnh mô tả sản phẩm gốc ${i+1}">`).join('')}</div></section>`;
+  view.innerHTML = `<div class="product-grid"><section aria-label="Album sản phẩm"><div class="stage" id="stage"></div><div class="thumbs" id="thumbs" aria-label="Chọn ảnh hoặc video"></div></section><section class="product-info"><h1>${escape(product.name)}</h1><p class="muted-note">${escape(product.descriptionText)}</p><div class="price" id="price" aria-live="polite"></div><div class="muted-note">Giá tham khảo tại Việt Nam</div><hr class="divider"><div id="options"></div><button class="button primary order" id="order">Liên hệ đặt hàng ↗</button></section></div><section class="detail-section"><h2>Thông số kỹ thuật</h2><div class="spec-box"><dl class="spec-grid" id="specs"></dl></div></section><section class="detail-section"><h2>Mô tả chi tiết</h2><div class="description"><p>${escape(product.descriptionText)} Diều được bán riêng, chưa bao gồm dây và cuộn.</p>${product.description.map((src,i)=>`<img loading="lazy" src="${escape(src)}" alt="${escape(product.name)} — ảnh mô tả ${i+1}">`).join('')}</div></section>`;
   const stage = view.querySelector('#stage'), thumbs = view.querySelector('#thumbs');
   function mediaList() {
     const images = [...new Set([...selected.images, ...product.gallery].filter(Boolean))];

@@ -12,7 +12,10 @@
   const getModelsByProductId = id => byProduct(db.models, id);
   const getSkusByProductId = id => byProduct(db.skus, id);
   const getSkuById = id => find(db.skus, id);
-  const getImage = id => db.images[id] || null;
+  const getImage = id => {
+    const src = db.images[id];
+    return src ? '/' + src.replace(/^\/+/, '') : null;
+  };
   const getProductMedia = (id, type) => {
     const gallery = (getProductById(id)?.galleryImageIds || []).map((imageId, position) => ({
       productId: id, type: 'gallery', imageId, position
@@ -34,7 +37,7 @@
       heroImages: (product.heroImageIds || []).map(getImage).filter(Boolean),
       heroImage: getImage(product.heroImageIds?.[0]),
       gallery: media('gallery').map(row => getImage(row.imageId)),
-      videos: media('video').map(row => ({src: row.src, poster: getImage(row.posterImageId)})),
+      videos: media('video').map(row => ({src: row.src.startsWith('/') ? row.src : '/' + row.src, poster: getImage(row.posterImageId)})),
       description: media('description').map(row => getImage(row.imageId)),
       specs: getProductSpecs(id).map(row => [row.label, row.value]),
       skus: getSkusByProductId(id).map(sku => {

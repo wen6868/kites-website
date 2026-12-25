@@ -13,6 +13,8 @@ const types = {
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
   '.mp4': 'video/mp4'
 };
 
@@ -28,14 +30,15 @@ http.createServer((req, res) => {
     res.writeHead(400).end();
     return;
   }
-  const redirects = {'/index.html': '/', '/product.html': '/product'};
+  const redirects = {'/index.html': '/'};
   if (redirects[url.pathname]) {
     res.writeHead(308, {Location: redirects[url.pathname] + url.search}).end();
     return;
   }
   let file;
   if (url.pathname === '/') file = path.join(root, 'index.html');
-  else if (url.pathname === '/product') file = path.join(root, 'product.html');
+  else if (url.pathname === '/san-pham/dieu-bang-ung-4-day') file = path.join(root, 'product.html');
+  else if (url.pathname === '/robots.txt' || url.pathname === '/sitemap.xml') file = path.join(root, url.pathname.slice(1));
   else if (url.pathname.startsWith('/assets/')) {
     try {
       file = path.resolve(root, '.' + decodeURIComponent(url.pathname));

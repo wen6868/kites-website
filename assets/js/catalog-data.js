@@ -2,6 +2,7 @@
 window.KITE_CATALOG_DATA = {
   "config": {
     "zaloPhone": "0123456789",
+    "socialLinks": {"facebook": "", "tiktok": ""},
     "showAccessories": false
   },
   "images": {
@@ -38,7 +39,9 @@ window.KITE_CATALOG_DATA = {
   },
   "products": {
     "eagle-kite": {
-      "name": "Diều Đại Bàng 4 Dây",
+      "name": "Diều Bàng Ưng 4 Dây",
+      "slug": "dieu-bang-ung-4-day",
+      "descriptionText": "Diều Bàng Ưng cánh thẳng với vải polyester ô vuông và khung sợi resin.",
       "sourceVideo": "https://cloud.video.taobao.com/play/u/2182161159/p/2/e/6/t/1/554106821162.mp4?appKey=38829",
       "defaultSkuId": "6033477508035",
       "galleryImageIds": [
@@ -301,18 +304,6 @@ window.KITE_CATALOG_DATA = {
       "type": "description",
       "position": 9,
       "imageId": "detail-10"
-    },
-    "eagle-kite-description-12": {
-      "productId": "eagle-kite",
-      "type": "description",
-      "position": 10,
-      "imageId": "detail-11"
-    },
-    "eagle-kite-description-13": {
-      "productId": "eagle-kite",
-      "type": "description",
-      "position": 11,
-      "imageId": "detail-12"
     }
   },
   "productSpecs": {
@@ -320,7 +311,7 @@ window.KITE_CATALOG_DATA = {
       "productId": "eagle-kite",
       "position": 0,
       "label": "Loại diều",
-      "value": "Diều đại bàng 4 dây"
+      "value": "Diều Bàng Ưng 4 dây cánh thẳng"
     },
     "eagle-kite-spec-2": {
       "productId": "eagle-kite",
@@ -332,7 +323,7 @@ window.KITE_CATALOG_DATA = {
       "productId": "eagle-kite",
       "position": 2,
       "label": "Khung",
-      "value": "Thanh sợi nhựa resin có ren"
+      "value": "Thanh nhựa resin có ren"
     },
     "eagle-kite-spec-4": {
       "productId": "eagle-kite",
@@ -344,7 +335,7 @@ window.KITE_CATALOG_DATA = {
       "productId": "eagle-kite",
       "position": 4,
       "label": "Kiểu sử dụng",
-      "value": "Bốn dây theo thông tin người bán"
+      "value": "Bốn dây cánh thẳng"
     },
     "eagle-kite-spec-6": {
       "productId": "eagle-kite",

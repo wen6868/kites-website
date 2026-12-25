@@ -1,6 +1,6 @@
 # Diều Độc Lạ
 
-Chạy `node dev-server.js` rồi truy cập http://127.0.0.1:8000. Server tĩnh hỗ trợ URL `/` và `/product?id=...` như trên Vercel.
+Chạy `node dev-server.js` rồi truy cập http://127.0.0.1:8000. Trang sản phẩm dùng URL gọn `/san-pham/dieu-bang-ung-4-day`; fragment mẫu dùng chữ dễ đọc và không lộ mã SKU.
 
 ## Chỉnh ảnh và sản phẩm
 

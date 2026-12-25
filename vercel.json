@@ -1,3 +1,16 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/eagle-kites",
+      "destination": "/san-pham/dieu-bang-ung-4-day",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/san-pham/dieu-bang-ung-4-day",
+      "destination": "/product.html?id=eagle-kite"
+    }
+  ]
 }
