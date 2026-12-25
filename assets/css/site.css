@@ -162,3 +162,6 @@ body{min-height:100vh;display:flex;flex-direction:column}
 body>main{flex:1 0 auto}
 #site-header{position:sticky;top:0;z-index:100}
 @media(max-width:640px){.nav-links{display:none}}
+
+.shipping-note{display:flex;align-items:center;gap:7px;margin-top:8px;color:var(--muted);font-size:13px;font-weight:650}.shipping-note svg{width:18px;height:18px;flex:0 0 18px;color:var(--accent)}
+.price-note{display:flex;align-items:center;gap:6px}.price-note svg{width:16px;height:16px;flex:0 0 16px;color:var(--accent)}
