@@ -158,3 +158,5 @@ footer{padding:22px 0}
 .social-link--tiktok .tiktok-cyan{fill:#25f4ee;transform:translate(-1.1px,0)}
 .social-link--tiktok .tiktok-pink{fill:#fe2c55;transform:translate(1px,0)}
 .social-link--tiktok .tiktok-main{fill:#111}
+body{min-height:100vh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto}
