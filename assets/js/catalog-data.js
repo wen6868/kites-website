@@ -100,7 +100,7 @@ window.KITE_CATALOG_DATA = {
       "modelId": "fire-eagle",
       "size": "2,1 m",
       "accessoryId": "kite-only",
-      "price": 299000,
+      "price": 329000,
       "yuan": "39.9",
       "sourceName": "2.1米烈焰神鹰【不要线】"
     },
@@ -109,7 +109,7 @@ window.KITE_CATALOG_DATA = {
       "modelId": "blue-eagle",
       "size": "2,1 m",
       "accessoryId": "kite-only",
-      "price": 299000,
+      "price": 329000,
       "yuan": "39.9",
       "sourceName": "2.1米绿翼猎鹰【不要线】"
     },
@@ -118,7 +118,7 @@ window.KITE_CATALOG_DATA = {
       "modelId": "fire-eagle",
       "size": "3 m",
       "accessoryId": "kite-only",
-      "price": 399000,
+      "price": 479000,
       "yuan": "79.9",
       "sourceName": "3米烈焰神鹰【不要线】"
     },
@@ -127,7 +127,7 @@ window.KITE_CATALOG_DATA = {
       "modelId": "red-eagle",
       "size": "3 m",
       "accessoryId": "kite-only",
-      "price": 399000,
+      "price": 479000,
       "yuan": "79.9",
       "sourceName": "3米赤霞逐风【不要线】"
     },
@@ -136,7 +136,7 @@ window.KITE_CATALOG_DATA = {
       "modelId": "blue-eagle",
       "size": "3 m",
       "accessoryId": "kite-only",
-      "price": 399000,
+      "price": 479000,
       "yuan": "79.9",
       "sourceName": "3米绿翼猎鹰【不要线】",
       "imageIds": [
