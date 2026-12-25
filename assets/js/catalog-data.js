@@ -358,8 +358,8 @@ window.KITE_CATALOG_DATA = {
     "eagle-kite-spec-9": {
       "productId": "eagle-kite",
       "position": 8,
-      "label": "Kích thước đóng gói",
-      "value": "120 × 8 × 2 cm"
+      "label": "Kích thước",
+      "value": "Loại nhỏ: rộng 2,1 m, cao 0,89 m\nLoại lớn: rộng 3 m, cao 1,2 m"
     }
   }
 };

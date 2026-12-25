@@ -25,6 +25,14 @@
   }
   document.querySelector('[data-contact]').onclick = contact;
   document.querySelector('[data-footer-contact]').onclick = contact;
+  const mobileZalo = document.createElement('button');
+  mobileZalo.type = 'button';
+  mobileZalo.className = 'zalo-float';
+  mobileZalo.setAttribute('aria-label', 'Liên hệ đặt hàng qua Zalo');
+  mobileZalo.title = 'Liên hệ qua Zalo';
+  mobileZalo.innerHTML = '<img src="/assets/images/zalo-icon.png" alt="">';
+  mobileZalo.onclick = contact;
+  document.body.append(mobileZalo);
   const backTop = document.createElement('button');
   backTop.type = 'button';
   backTop.className = 'back-top';
@@ -112,7 +120,7 @@
   let activeMedia = 'sku';
   document.title = product.name + ' — Diều Độc Lạ';
   document.querySelector('#crumb-name').textContent = product.name;
-  view.innerHTML = `<div class="product-grid"><section aria-label="Album sản phẩm"><div class="stage" id="stage"></div><div class="thumbs" id="thumbs" aria-label="Chọn ảnh hoặc video"></div></section><section class="product-info"><h1>${escape(product.name)}</h1><p class="muted-note">${escape(product.descriptionText)}</p><div class="price" id="price" aria-live="polite"></div><div class="muted-note price-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M14.8 8.7c-.6-.6-1.5-.9-2.7-.9-1.6 0-2.6.8-2.6 1.9 0 2.9 5.2 1.1 5.2 4.1 0 1.2-1 2-2.8 2-1.2 0-2.2-.4-2.9-1.1M12 6.5v11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Giá tham khảo</span></div><div class="shipping-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5h11v10H3zM14 10h4l3 3v3.5h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="18" r="1.7" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="18" r="1.7" stroke="currentColor" stroke-width="1.8"/></svg><span>Ship COD toàn quốc chỉ 20K</span></div><hr class="divider"><div id="options"></div><button class="button primary order" id="order">Liên hệ đặt hàng ↗</button></section></div><section class="detail-section"><h2>Thông số kỹ thuật</h2><div class="spec-box"><dl class="spec-grid" id="specs"></dl></div></section><section class="detail-section"><h2>Mô tả chi tiết</h2><div class="description"><p>${escape(product.descriptionText)} Diều được bán riêng, chưa bao gồm dây và cuộn.</p>${product.description.map((src,i)=>`<img loading="lazy" src="${escape(src)}" alt="${escape(product.name)} — ảnh mô tả ${i+1}">`).join('')}</div></section>`;
+  view.innerHTML = `<div class="product-grid"><section aria-label="Album sản phẩm"><div class="stage" id="stage"></div><div class="thumbs" id="thumbs" aria-label="Chọn ảnh hoặc video"></div></section><section class="product-info"><h1>${escape(product.name)}</h1><p class="muted-note">${escape(product.descriptionText)}</p><div class="price" id="price" aria-live="polite"></div><hr class="divider"><div id="options"></div><div class="shipping-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5h11v10H3zM14 10h4l3 3v3.5h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="18" r="1.7" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="18" r="1.7" stroke="currentColor" stroke-width="1.8"/></svg><span>Ship COD toàn quốc chỉ 20K</span></div><button class="button primary order" id="order">Liên hệ đặt hàng ↗</button></section></div><section class="detail-section"><h2>Thông số kỹ thuật</h2><div class="spec-box"><dl class="spec-grid" id="specs"></dl></div></section><section class="detail-section"><h2>Mô tả chi tiết</h2><div class="description"><p>${escape(product.descriptionText)} Diều được bán riêng, chưa bao gồm dây và cuộn.</p>${product.description.map((src,i)=>`<img loading="lazy" src="${escape(src)}" alt="${escape(product.name)} — ảnh mô tả ${i+1}">`).join('')}</div></section>`;
   const stage = view.querySelector('#stage'), thumbs = view.querySelector('#thumbs');
   function mediaList() {
     const images = [...new Set([...selected.images, ...product.gallery].filter(Boolean))];
